@@ -2,7 +2,12 @@ import { defineConfig } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 
 export default defineConfig({
+  root: 'src',
   base: './',
   plugins: [viteSingleFile()],
-  build: { license: { fileName: 'THIRD-PARTY-LICENSES.md' } }
+  build: {
+    outDir: '../dist',
+    emptyOutDir: true,
+    license: { fileName: 'THIRD-PARTY-LICENSES.md' }
+  }
 })

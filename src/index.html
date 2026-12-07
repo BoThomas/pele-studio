@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="A local Mermaid diagram editor, live Pele preview, and high-resolution image export.">
+  <title>Pele Studio · Mermaid editor</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg?inline">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./mark.svg?inline" alt="" width="34" height="34">
+        <div>
+          <h1>Pele <b>Studio</b></h1>
+          <span class="brand-note">Unofficial</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="docs" aria-label="Pele documentation (opens in a new tab)" href="https://pele.run/" target="_blank" rel="noopener noreferrer"><i data-icon="book"></i><span>Pele docs</span><i data-icon="external"></i></a>
+        <span class="divider"></span>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button id="light" type="button" aria-pressed="true" aria-label="Light theme"><i data-icon="sun"></i><span>Light</span></button>
+          <button id="dark" type="button" aria-pressed="false" aria-label="Dark theme"><i data-icon="moon"></i><span>Dark</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="workbench">
+      <section class="source-panel" aria-labelledby="source-heading">
+        <div class="panel-head">
+          <h2 id="source-heading"><i data-icon="code" class="section-icon"></i>Source editor</h2>
+          <div class="panel-actions">
+            <div class="example-wrap">
+              <button id="examples" class="button secondary" type="button" aria-expanded="false" aria-controls="example-menu">Examples<i data-icon="down"></i></button>
+              <div id="example-menu" class="menu" hidden></div>
+            </div>
+            <button class="icon-btn" id="copy" aria-label="Copy source" title="Copy source"><i data-icon="copy"></i></button>
+          </div>
+        </div>
+        <div id="editor"></div>
+        <div id="error" class="error" role="status" hidden><i data-icon="alert"></i><div><button id="error-location"></button><span id="error-message"></span></div></div>
+      </section>
+      <section class="preview-panel" aria-labelledby="preview-heading">
+        <div class="panel-head"><h2 id="preview-heading"><i data-icon="preview" class="section-icon"></i>Live preview</h2><div class="panel-actions"><span id="stale-notice" role="status" hidden>Last valid preview</span><button class="icon-btn" id="expand" aria-label="Expand preview" title="Expand preview" aria-pressed="false"><i data-icon="expand"></i></button></div></div>
+        <div id="stage" class="stage">
+          <div id="viewport" tabindex="0" aria-label="Diagram canvas. Use plus and minus to zoom and arrow keys to pan."><div id="diagram"></div></div>
+          <div id="empty" class="empty" hidden><i data-icon="layout"></i><span>Add Mermaid source to see a preview.</span></div>
+          <div class="zoom-bar" role="group" aria-label="Diagram zoom"><button id="minus" class="icon-btn" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button><span id="zoom">100%</span><button id="plus" class="icon-btn" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button><span class="divider"></span><button id="fit" class="icon-btn" aria-label="Fit diagram to view" title="Fit diagram to view"><i data-icon="fit"></i></button></div>
+        </div>
+      </section>
+    </div>
+    <section class="export-panel" aria-labelledby="export-heading">
+      <div class="export-info"><div class="export-icon"><i data-icon="export"></i></div><div><h2 id="export-heading">Export diagram</h2><div id="dimensions" aria-live="polite"></div></div></div>
+      <div class="export-controls">
+        <label>Format<span class="select"><select id="format"><option>PNG</option><option>JPEG</option><option>SVG</option></select><i data-icon="down"></i></span></label>
+        <label>Resolution<span class="select"><select id="dpi"><option value="72">72 DPI</option><option value="96" selected>96 DPI</option><option value="150">150 DPI</option><option value="300">300 DPI</option><option value="600">600 DPI</option><option value="vector" hidden>Vector</option></select><i data-icon="down"></i></span></label>
+        <button id="download" class="button primary"><i data-icon="download"></i><span>Download PNG</span></button>
+      </div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
