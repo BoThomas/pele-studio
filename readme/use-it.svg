@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="36" viewBox="0 0 104 36">
+  <title>Use it</title>
+  <rect x=".5" y=".5" width="103" height="35" rx="7" fill="#bc462c"/>
+  <path d="m19 12 9 6-9 6z" fill="#fff"/>
+  <text x="39" y="23" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold">Use it</text>
+</svg>
